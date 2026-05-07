@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This network was created in GeNIe Academic, which can be used for academic teaching and research purposes only -->
+<smile version="1.0" id="Network1" numsamples="10000" discsamples="10000">
+	<nodes>
+		<cpt id="MatchIntensity">
+			<state id="High" />
+			<state id="Low" />
+			<probabilities>0.5 0.5</probabilities>
+		</cpt>
+		<cpt id="Country">
+			<state id="England" />
+			<state id="Scotland" />
+			<probabilities>0.6 0.4</probabilities>
+		</cpt>
+		<cpt id="CrowdPressure">
+			<state id="High" />
+			<state id="Low" />
+			<parents>MatchIntensity Country</parents>
+			<probabilities>0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5</probabilities>
+		</cpt>
+		<cpt id="WeatherConditions">
+			<state id="Good" />
+			<state id="Poor" />
+			<probabilities>0.7 0.3</probabilities>
+		</cpt>
+		<cpt id="OfficiatingStrictness">
+			<state id="Strict" />
+			<state id="Lenient" />
+			<probabilities>0.5 0.5</probabilities>
+		</cpt>
+		<cpt id="MistakeType">
+			<state id="Minor" />
+			<state id="Moderate" />
+			<state id="Major" />
+			<parents>CrowdPressure WeatherConditions OfficiatingStrictness</parents>
+			<probabilities>0.2 0.5 0.3 0.2 0.5 0.3 0.2 0.5 0.3 0.2 0.5 0.3 0.2 0.5 0.3 0.2 0.5 0.3 0.2 0.5 0.3 0.2 0.5 0.3</probabilities>
+		</cpt>
+	</nodes>
+	<extensions>
+		<genie version="1.0" app="GeNIe 4.1.4109.0 ACADEMIC" name="Network1">
+			<node id="MatchIntensity">
+				<name>Match Intensity</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>87 113 168 175</position>
+				<barchart active="true" />
+			</node>
+			<node id="Country">
+				<name>Country</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>494 100 586 193</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="CrowdPressure">
+				<name>Crowd Pressure</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>268 62 392 237</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="WeatherConditions">
+				<name>Weather Conditions</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>520 270 568 300</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="OfficiatingStrictness">
+				<name>Officiating Strictness</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>89 267 137 297</position>
+				<barchart active="true" width="128" height="64" />
+			</node>
+			<node id="MistakeType">
+				<name>Mistake Type</name>
+				<interior color="e5f6f7" />
+				<outline color="000080" />
+				<font color="000000" name="Arial" size="8" />
+				<position>293 274 341 304</position>
+				<barchart active="true" width="128" height="72" />
+			</node>
+			<arccomment parent="MatchIntensity" child="CrowdPressure">High-intensity matches increase fan pressure</arccomment>
+			<arccomment parent="Country" child="CrowdPressure">Crowd behavior differs by country\n</arccomment>
+			<arccomment parent="CrowdPressure" child="MistakeType">Increased pressure may lead to more mistakes</arccomment>
+			<arccomment parent="WeatherConditions" child="MistakeType">Poor weather impairs reporting accuracy</arccomment>
+			<arccomment parent="OfficiatingStrictness" child="MistakeType">Strict referees generate more reportable events</arccomment>
+		</genie>
+	</extensions>
+</smile>
